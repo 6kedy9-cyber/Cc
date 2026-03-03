@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consuelo mira, ahora hago páginas 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #eaeaea;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3em;
+            font-weight: 600;
+            background: linear-gradient(45deg, #e94560, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(233, 69, 96, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #a0a0a0;
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .riddle-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 0.6s ease forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .riddle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .riddle-card:nth-child(1) { animation-delay: 0.1s; }
+        .riddle-card:nth-child(2) { animation-delay: 0.2s; }
+        .riddle-card:nth-child(3) { animation-delay: 0.3s; }
+        .riddle-card:nth-child(4) { animation-delay: 0.4s; }
+        .riddle-card:nth-child(5) { animation-delay: 0.5s; }
+        .riddle-card:nth-child(6) { animation-delay: 0.6s; }
+        .riddle-card:nth-child(7) { animation-delay: 0.7s; }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .riddle-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .riddle-type {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 5px 15px;
+            background: rgba(233, 69, 96, 0.2);
+            border-radius: 20px;
+            font-size: 0.8em;
+            color: #e94560;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .riddle-question {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .morse-hint-box {
+            background: rgba(254, 202, 87, 0.1);
+            border: 2px dashed #feca57;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.8em;
+            letter-spacing: 8px;
+            color: #feca57;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(254, 202, 87, 0.5);
+        }
+
+        .answer-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #e94560;
+            box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .check-btn {
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .check-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .check-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .feedback.correct {
+            background: rgba(46, 213, 115, 0.2);
+            color: #2ed573;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: rgba(255, 71, 87, 0.2);
+            color: #ff4757;
+            display: block;
+        }
+
+        .answer-key-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(254, 202, 87, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+
+        .answer-key-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .answer-key-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .cooldown-overlay {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: #fff;
+            z-index: 101;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cooldown-overlay.active {
+            opacity: 1;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 2px solid rgba(233, 69, 96, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2em;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            color: #e94560;
+        }
+
+        .answer-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .answer-list li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #e94560;
+            transition: all 0.3s ease;
+        }
+
+        .answer-list li:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+
+        .final-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px;
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: 20px;
+            border: 2px solid rgba(233, 69, 96, 0.3);
+            display: none;
+        }
+
+        .final-section.visible {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        .morse-code {
+            font-family: 'Courier New', monospace;
+            font-size: 1.6em;
+            letter-spacing: 6px;
+            color: #feca57;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(254, 202, 87, 0.5);
+            line-height: 1.8;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s ease;
+        }
+
+        .morse-code.revealed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hidden-message {
+            margin-top: 30px;
+            font-size: 2em;
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+            transition: all 0.8s ease;
+            text-shadow: 0 0 30px rgba(233, 69, 96, 0.8);
+            background: linear-gradient(45deg, #fff, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        .hidden-message.revealed {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .final-hearts {
+            font-size: 3em;
+            margin: 20px 0;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .final-hearts.revealed {
+            opacity: 1;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #e94560, #feca57);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5em;
+            z-index: 100;
+        }
+
+        .morse-guide {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .morse-guide h3 {
+            color: #feca57;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .morse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .morse-item {
+            padding: 8px;
+            background: rgba(254, 202, 87, 0.1);
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .morse-item span {
+            color: #feca57;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            .riddle-card { padding: 20px; }
+            .modal-content { padding: 30px 20px; }
+            .morse-code { font-size: 1.1em; letter-spacing: 3px; }
+            .hidden-message { font-size: 1.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="stars" id="stars"></div>
+    
+    <div class="hearts">💕</div>
+
+    <div class="container">
+        <header>
+            <h1>Consuelo mira, ahora hago páginas</h1>
+            <p class="subtitle">Resuelve esto para descifrar el mensaje que te dejé, hay una hoja de respuestas que puedes usar de guía</p>
+        </header>
+
+        <div id="riddlesContainer">
+            <!-- Acertijo 1: Matemático -->
+            <div class="riddle-card" data-answer="45">
+                <div class="riddle-number">1</div>
+                <span class="riddle-type">Matemático</span>
+                <p class="riddle-question">
+                    Si Maxi tiene tres cajas y dentro de la primera hay 15 manzanas, 
+                    dentro de la segunda hay el doble de manzanas que en la primera, 
+                    y dentro de la tercera hay 5 manzanas menos que en la segunda... 
+                    ¿Cuántas manzanas hay en total?
+                </p>
+                <div class="answer-section">
+                    <input type="text" class="answer-input" placeholder="Tu respuesta..." id="answer1">
+                    <button class="check-btn" onclick="checkAnswer(1, ['45', '70'])">Verificar</button>
+                    <div class="feedback" id="feedback1"></div>
+                </div>
+            </div>
+
+            <!-- Acertijo 2: Lógica -->
+            <div class="riddle-card" data-answer="el futuro">
+                <div class="riddle-number">2</div>
+                <span class="riddle-type">Lógica</span>
+                <p class="riddle-question">
+                    Siempre viene pero nunca llega. 
+                    Todo el mundo lo espera pero nadie puede verlo llegar. 
+                    ¿Qué es?
+                </p>
+                <div class="answer-section">
+                    <input type="text" class="answer-input" placeholder="Tu respuesta..." id="answer2">
+                    <button class="check-btn" onclick="checkAnswer(2, ['el futuro', 'futuro', 'mañana', 'el mañana'])">Verificar</button>
+                    <div class="feedback" id="feedback2"></div>
+                </div>
+            </div>
+
+            <!-- Acertijo 3: Matemático -->
+            <div class="riddle-card" data-answer="5">
+                <div class="riddle-number">3</div>
+                <span class="riddle-type">Matemático</span>
+                <p class="riddle-question">
+                    Un padre tiene cuatro hijas. Cada hija tiene un hermano. 
+                    ¿Cuántos hijos tiene el padre en total?
+                </p>
+                <div class="answer-section">
+                    <input type="text" class="answer-input" placeholder="Tu respuesta..." id="answer3">
+                    <button class="check-btn" onclick="checkAnswer(3, ['5', 'cinco', '5 hijos', 'cinco hijos'])">Verificar</button>
+                    <div class="feedback" id="feedback3"></div>
+                </div>
+            </div>
+
+            <!-- Acertijo 4: Acertijo clásico -->
+            <div class="riddle-card" data-answer="la edad">
+                <div class="riddle-number">4</div>
+                <span class="riddle-type">Clásico</span>
+                <p class="riddle-question">
+                    Cuanto más me quitas, más grande me vuelvo. 
+                    ¿Qué soy?
+                </p>
+                <div class="answer-section">
+                    <input type="text" class="answer-input" placeholder="Tu respuesta..." id="answer4">
+                    <button class="check-btn" onclick="checkAnswer(4, ['la edad', 'edad', 'un agujero', 'agujero', 'un hoyo', 'hoyo', 'el agujero', 'el hoyo'])">Verificar</button>
+                    <div class="feedback" id="feedback4"></div>
+                </div>
+            </div>
+
+            <!-- Acertijo 5: Lógica -->
+            <div class="riddle-card" data-answer="el eco">
+                <div class="riddle-number">5</div>
+                <span class="riddle-type">Lógica</span>
+                <p class="riddle-question">
+                    Hablo sin boca y oigo sin orejas. 
+                    No tengo cuerpo, pero vengo vivo con el viento. 
+                    ¿Qué soy?
+                </p>
+                <div class="answer-section">
+                    <input type="text" class="answer-input" placeholder="Tu respuesta..." id="answer5">
+                    <button class="check-btn" onclick="checkAnswer(5, ['el eco', 'eco', 'un eco'])">Verificar</button>
+                    <div class="feedback" id="feedback5"></div>
+                </div>
+            </div>
+
+            <!-- Acertijo 6: Matemático/Lógica -->
+            <div class="riddle-card" data-answer="11">
+                <div class="riddle-number">6</div>
+                <span class="riddle-type">Matemático</span>
+                <p class="riddle-question">
+                    Si un reloj tarda 5 segundos en dar las 6 campanadas, 
+                    ¿cuántos segundos tardará en dar las 12 campanadas?
+                </p>
+                <div class="answer-section">
+                    <input type="text" class="answer-input" placeholder="Tu respuesta..." id="answer6">
+                    <button class="check-btn" onclick="checkAnswer(6, ['11', 'once', '11 segundos', 'once segundos'])">Verificar</button>
+                    <div class="feedback" id="feedback6"></div>
+                </div>
+            </div>
+
+            <!-- Acertijo 7: Cifrado en Morse -->
+            <div class="riddle-card" data-answer="consuelo">
+                <div class="riddle-number">7</div>
+                <span class="riddle-type">Especial 💕</span>
+                <p class="riddle-question">
+                    Tengo un excelente gusto, pero no sé decidir. ¿Quién soy?
+                </p>
+                <div class="morse-hint-box">
+                    -.-. --- -. ... ..- . .-.. ---
+                </div>
+                <p style="font-size: 0.9em; color: #888; margin-bottom: 15px;">
+                    💡 Pista: La respuesta está cifrada en código Morse arriba. Usa la hoja de respuestas (🔑) para descifrarla.
+                </p>
+       
